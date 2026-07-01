@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>د. أخصائي التغذية | العيادة والأكاديمية</title>
+    
+    <!-- Google Fonts: Cairo for professional Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1a2942',
+                            900: '#0f172a', // Deep Medical Navy
+                        },
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981', // Medical Green
+                        },
+                        gold: {
+                            400: '#eab308',
+                            500: '#d4af37', // Metallic Gold
+                            600: '#ca8a04',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for specific animations and scrollbar -->
+    <style>
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+
+        /* Split Screen Hover Effects */
+        .split-container { display: flex; height: 100vh; overflow: hidden; }
+        .split-side { 
+            flex: 1; 
+            transition: all 0.5s ease-in-out; 
+            position: relative; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+        
+        @media (min-width: 768px) {
+            .split-side:hover { flex: 1.5; }
+            .split-container:hover .split-side:not(:hover) { flex: 0.5; filter: brightness(0.5); }
+        }
+
+        @media (max-width: 767px) {
+            .split-container { flex-direction: column; height: auto; }
+            .split-side { min-height: 50vh; width: 100%; }
+        }
+
+        /* Overlay for text readability */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9));
+            z-index: 1;
+        }
+
+        .content-z { z-index: 10; position: relative; }
+        
+        /* Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #d4af37, #fde047);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-navy-900 text-white font-sans antialiased overflow-x-hidden">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-navy-900/90 backdrop-blur-md border-b border-white/10 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-staff-snake text-gold-500"></i>
+                <span class="text-white">أكاديمية <span class="text-gradient-gold">هومرز</span></span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 font-semibold">
+                <a href="#about" class="hover:text-gold-500 transition">من أنا</a>
+                <a href="#calculator" class="hover:text-gold-500 transition">حاسبة الماكروز</a>
+                <a href="#programs" class="hover:text-gold-500 transition">البرامج والأكاديمية</a>
+                <a href="#media" class="hover:text-gold-500 transition">المركز الإعلامي</a>
+                <a href="#contact" class="px-6 py-2 bg-emerald-500 hover:bg-emerald-400 text-navy-900 rounded-full transition shadow-[0_0_15px_rgba(16,185,129,0.3)]">احجز استشارتك</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="md:hidden text-white text-2xl" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 absolute w-full left-0 top-full border-b border-white/10 flex flex-col p-6 gap-4 font-semibold shadow-2xl">
+            <a href="#about" class="hover:text-gold-500">من أنا</a>
+            <a href="#calculator" class="hover:text-gold-500">حاسبة الماكروز</a>
+            <a href="#programs" class="hover:text-gold-500">البرامج والأكاديمية</a>
+            <a href="#media" class="hover:text-gold-500">المركز الإعلامي</a>
+            <a href="#contact" class="text-center mt-2 px-6 py-3 bg-emerald-500 text-navy-900 rounded-full">احجز استشارتك</a>
+        </div>
+    </nav>
+
+    <header class="split-container pt-20 md:pt-0">
+        <!-- Clinic Side (Right in RTL) -->
+        <div class="split-side bg-[url('https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center">
+            <div class="overlay"></div>
+            <div class="content-z text-center px-8 max-w-lg mx-auto">
+                <span class="inline-block py-1 px-3 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-bold mb-4 border border-emerald-500/30">التغذية الإكلينيكية وإدارة السمنة</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">عيادة التغذية المتقدمة</h1>
+                <p class="text-gray-300 mb-8 text-lg">التغذية علم وليست حظاً. برامج مخصصة مبنية على أحدث البروتوكولات الطبية للوصول إلى أهدافك الصحية والتجميلية.</p>
+                <a href="#contact" class="inline-block px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-navy-900 font-bold rounded-full transition transform hover:scale-105">مسار العيادة <i class="fa-solid fa-arrow-left mr-2"></i></a>
+            </div>
+        </div>
+
+        <!-- Academy Side (Left in RTL) -->
+        <div class="split-side bg-[url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center">
+            <div class="overlay" style="background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(10, 15, 30, 0.95));"></div>
+            <div class="content-z text-center px-8 max-w-lg mx-auto">
+                <span class="inline-block py-1 px-3 rounded-full bg-gold-500/20 text-gold-400 text-sm font-bold mb-4 border border-gold-500/30">للمتخصصين والأطباء</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">أكاديمية <span class="text-gradient-gold">هومرز</span></h1>
+                <p class="text-gray-300 mb-8 text-lg">ارتقِ بمسارك المهني. دبلومات وبرامج تدريبية معتمدة دولياً في التغذية الإكلينيكية والتجميل غير الجراحي.</p>
+                <a href="#programs" class="inline-block px-8 py-4 bg-transparent border-2 border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-navy-900 font-bold rounded-full transition transform hover:scale-105">مسار الأكاديمية <i class="fa-solid fa-graduation-cap mr-2"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-24 bg-navy-800 relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative">
+                    <div class="absolute inset-0 bg-gold-500 rounded-3xl transform rotate-3 scale-105 opacity-20"></div>
+                    <!-- Placeholder for Doctor's Photo -->
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1964&auto=format&fit=crop" alt="صورة الطبيب" class="relative z-10 rounded-3xl shadow-2xl w-full object-cover h-[500px] border border-white/10">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">علم، دقة، <span class="text-gradient-gold">ونتائج مضمونة</span></h2>
+                    <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                        نحن لا نعتمد على الحظ أو الأنظمة القاسية. كل خطة غذائية وكل برنامج تدريبي مبني على أحدث الأبحاث العلمية. أجمع بين خبرتي في إدارة الأعمال والتخصص الطبي لتقديم تجربة متكاملة للعميل والمتدرب.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-10">
+                        <div class="bg-navy-900 p-6 rounded-2xl border border-white/5 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-certificate text-4xl text-gold-500 mb-4"></i>
+                            <h3 class="font-bold mb-2">اعتماد دولي</h3>
+                            <p class="text-sm text-gray-400">حاصل على البورد الأمريكي والبريطاني</p>
+                        </div>
+                        <div class="bg-navy-900 p-6 rounded-2xl border border-white/5 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-user-doctor text-4xl text-emerald-500 mb-4"></i>
+                            <h3 class="font-bold mb-2">خبرة إكلينيكية</h3>
+                            <p class="text-sm text-gray-400">إدارة السمنة المتقدمة (SCOPE)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-24 bg-navy-900 relative overflow-hidden">
+        <!-- Background Decoration -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mr-48 -mt-48"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl -ml-48 -mb-48"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">أداة مجانية: <span class="text-gradient-gold">حاسبة الماكروز الذكية</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">اكتشف احتياجك الدقيق من السعرات الحرارية والبروتين والكربوهيدرات والدهون بناءً على معادلات طبية دقيقة.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-navy-800 rounded-3xl p-8 border border-white/10 shadow-2xl">
+                <form id="macro-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-gray-300">الجنس</label>
+                        <select id="gender" class="w-full bg-navy-900 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition">
+                            <option value="male">ذكر</option>
+                            <option value="female">أنثى</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-gray-300">العمر (سنوات)</label>
+                        <input type="number" id="age" required min="10" max="100" class="w-full bg-navy-900 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition" placeholder="مثال: 30">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-gray-300">الوزن (كجم)</label>
+                        <input type="number" id="weight" required min="30" max="300" class="w-full bg-navy-900 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition" placeholder="مثال: 80">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-gray-300">الطول (سم)</label>
+                        <input type="number" id="height" required min="100" max="250" class="w-full bg-navy-900 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition" placeholder="مثال: 175">
+                    </div>
+
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="text-sm font-semibold text-gray-300">مستوى النشاط البدني</label>
+                        <select id="activity" class="w-full bg-navy-900 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition">
+                            <option value="1.2">قليل الحركة (عمل مكتبي)</option>
+                            <option value="1.375">نشاط خفيف (تمرين 1-3 أيام)</option>
+                            <option value="1.55">نشاط متوسط (تمرين 3-5 أيام)</option>
+                            <option value="1.725">نشيط جداً (تمرين 6-7 أيام)</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-2 pt-4">
+                        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-navy-900 font-bold text-lg py-4 rounded-xl transition shadow-[0_0_15px_rgba(16,185,129,0.2)]">احسب احتياجاتي الآن</button>
+                    </div>
+                </form>
+
+                <!-- Results Section (Hidden initially) -->
+                <div id="results-section" class="hidden mt-10 pt-10 border-t border-white/10">
+                    <h3 class="text-2xl font-bold text-center mb-8">نتيجتك الدقيقة</h3>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div class="bg-navy-900 p-4 rounded-xl border border-white/5">
+                            <p class="text-gray-400 text-sm mb-1">السعرات (ثبات)</p>
+                            <p class="text-2xl font-bold text-white" id="res-cals">0</p>
+                        </div>
+                        <div class="bg-navy-900 p-4 rounded-xl border border-emerald-500/30">
+                            <p class="text-gray-400 text-sm mb-1">بروتين (جرام)</p>
+                            <p class="text-2xl font-bold text-emerald-400" id="res-protein">0</p>
+                        </div>
+                        <div class="bg-navy-900 p-4 rounded-xl border border-gold-500/30">
+                            <p class="text-gray-400 text-sm mb-1">كاربوهيدرات (جرام)</p>
+                            <p class="text-2xl font-bold text-gold-400" id="res-carbs">0</p>
+                        </div>
+                        <div class="bg-navy-900 p-4 rounded-xl border border-blue-500/30">
+                            <p class="text-gray-400 text-sm mb-1">دهون (جرام)</p>
+                            <p class="text-2xl font-bold text-blue-400" id="res-fats">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center bg-emerald-500/10 p-6 rounded-xl border border-emerald-500/20">
+                        <p class="mb-4">هذه أرقام مبدئية. للحصول على خطة مخصصة تراعي تحاليلك الطبية وتاريخك المرضي، احجز استشارتك الآن.</p>
+                        <a href="#contact" class="inline-block px-6 py-2 bg-emerald-500 text-navy-900 font-bold rounded-full">حجز استشارة</a>
+                    </div>
+                </div>
+                
+                <!-- Error Message Container -->
+                <div id="error-msg" class="hidden mt-4 text-red-400 text-center text-sm font-semibold"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="py-24 bg-navy-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gold-500 font-bold tracking-wider uppercase text-sm">أكاديمية هومرز</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">برامج تدريبية <span class="text-gradient-gold">للمتخصصين</span></h2>
+                <p class="text-gray-400">انضم لمنصاتنا التعليمية الخارجية للحصول على شهادات معتمدة تعزز مسارك المهني.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Program Card 1 -->
+                <div class="bg-navy-900 rounded-3xl overflow-hidden border border-white/5 hover:border-gold-500/50 transition duration-300 group">
+                    <div class="h-48 bg-[url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center relative">
+                        <div class="absolute inset-0 bg-navy-900/60 group-hover:bg-navy-900/40 transition"></div>
+                        <div class="absolute bottom-4 right-4 bg-gold-500 text-navy-900 text-xs font-bold px-3 py-1 rounded-full">الأكثر طلباً</div>
+                    </div>
+                    <div class="p-6 relative">
+                        <h3 class="text-xl font-bold mb-3">دبلومة التغذية الإكلينيكية</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">برنامج شامل يغطي بروتوكولات العلاج الغذائي للأمراض المزمنة، وتجهيز لشهادة البورد.</p>
+                        <a href="#" class="block text-center w-full py-3 border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-navy-900 rounded-xl transition font-semibold">
+                            التسجيل عبر منصة Skool <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Program Card 2 -->
+                <div class="bg-navy-900 rounded-3xl overflow-hidden border border-white/5 hover:border-gold-500/50 transition duration-300 group">
+                    <div class="h-48 bg-[url('https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center relative">
+                        <div class="absolute inset-0 bg-navy-900/60 group-hover:bg-navy-900/40 transition"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <h3 class="text-xl font-bold mb-3">بروتوكولات إدارة السمنة (SCOPE)</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">منهج مكثف (12 محاضرة) لتدريب الأطباء على أحدث المعايير العالمية في التعامل مع السمنة.</p>
+                        <a href="#" class="block text-center w-full py-3 border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-navy-900 rounded-xl transition font-semibold">
+                            التسجيل عبر منصة Skool <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Program Card 3 -->
+                <div class="bg-navy-900 rounded-3xl overflow-hidden border border-white/5 hover:border-gold-500/50 transition duration-300 group">
+                    <div class="h-48 bg-[url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center relative">
+                        <div class="absolute inset-0 bg-navy-900/60 group-hover:bg-navy-900/40 transition"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <h3 class="text-xl font-bold mb-3">التجميل غير الجراحي</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">دمج تقنيات التجميل مع التغذية العلاجية للحصول على نتائج مستدامة وشاملة.</p>
+                        <a href="#" class="block text-center w-full py-3 border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-navy-900 rounded-xl transition font-semibold">
+                            استكشف المنهج <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="media" class="py-24 bg-navy-900">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-white/10 pb-6">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">المركز الإعلامي و <span class="text-emerald-500">البودكاست</span></h2>
+                    <p class="text-gray-400">حلقات بودكاست "The Therapist" ومقالات طبية مبنية على الأدلة.</p>
+                </div>
+                <a href="#" class="hidden md:inline-block text-emerald-400 hover:text-emerald-300 font-semibold transition">عرض كل المحتوى <i class="fa-solid fa-arrow-left text-sm ml-1"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Featured Podcast -->
+                <div class="bg-navy-800 rounded-3xl p-6 border border-white/5 flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-full md:w-1/3 relative group rounded-2xl overflow-hidden aspect-square">
+                        <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1974&auto=format&fit=crop" class="object-cover w-full h-full transition duration-500 group-hover:scale-110" alt="Podcast Cover">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <button class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-emerald-500 hover:text-navy-900 transition">
+                                <i class="fa-solid fa-play text-xl ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-2/3">
+                        <span class="text-emerald-400 text-xs font-bold mb-2 inline-block">حلقة جديدة • بودكاست</span>
+                        <h3 class="text-2xl font-bold mb-3 hover:text-emerald-500 transition cursor-pointer">حقيقة إبر التنحيف: هل هي الحل السحري؟</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">في هذه الحلقة نناقش الأبحاث الحديثة حول إبر التنحيف، الأعراض الجانبية، وكيفية استخدام التغذية للحفاظ على النتائج بعد التوقف.</p>
+                        <a href="#" class="text-sm font-semibold text-white hover:text-emerald-400 underline decoration-emerald-500/30 underline-offset-4">اقرأ المقال الكامل للحلقة</a>
+                    </div>
+                </div>
+
+                <!-- Articles List (SEO Optimized) -->
+                <div class="flex flex-col gap-6">
+                    <a href="#" class="flex gap-4 group">
+                        <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0">
+                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba82920?q=80&w=2053&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Keto Diet">
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <h4 class="font-bold group-hover:text-gold-500 transition line-clamp-1">الكيتو دايت ومرضى السكري: ماذا يقول العلم؟</h4>
+                            <p class="text-xs text-gray-400 mt-2 line-clamp-2">تحليل لأحدث ورقة بحثية حول تأثير الأنظمة منخفضة الكربوهيدرات على حساسية الإنسولين.</p>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="flex gap-4 group">
+                        <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0">
+                            <img src="https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Supplements">
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <h4 class="font-bold group-hover:text-gold-500 transition line-clamp-1">الدليل الشامل للمكملات الغذائية الرياضية</h4>
+                            <p class="text-xs text-gray-400 mt-2 line-clamp-2">متى تحتاج بروتين مصل اللبن ومتى يكفيك الغذاء الطبيعي؟ دليلك الشامل للاختيار الصحيح.</p>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="flex gap-4 group">
+                        <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0">
+                            <img src="https://images.unsplash.com/photo-1522844990619-4951c40f7eda?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Habits">
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <h4 class="font-bold group-hover:text-gold-500 transition line-clamp-1">سيكولوجية بناء العادات الغذائية</h4>
+                            <p class="text-xs text-gray-400 mt-2 line-clamp-2">كيف تبرمج عقلك للالتزام بالخطة الغذائية بدون الشعور بالحرمان بناءً على العلاج السلوكي.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-navy-900 border-t border-white/10 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <a href="#" class="text-3xl font-bold flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-staff-snake text-gold-500"></i>
+                        <span class="text-white">أكاديمية <span class="text-gradient-gold">هومرز</span></span>
+                    </a>
+                    <p class="text-gray-400 mb-6 max-w-sm">نجمع بين أحدث ما توصل إليه الطب الإكلينيكي في إدارة السمنة، وبين المعايير الأكاديمية الصارمة لتدريب جيل جديد من المتخصصين.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold-500 hover:text-navy-900 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6 border-b border-white/10 pb-2 inline-block">روابط سريعة</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#about" class="hover:text-gold-500 transition">السيرة الذاتية والاعتمادات</a></li>
+                        <li><a href="#programs" class="hover:text-gold-500 transition">دبلومات الأكاديمية</a></li>
+                        <li><a href="#media" class="hover:text-gold-500 transition">بودكاست The Therapist</a></li>
+                        <li><a href="#calculator" class="hover:text-gold-500 transition">حاسبة السعرات والماكروز</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6 border-b border-white/10 pb-2 inline-block">تواصل واحجز</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-500 text-xl"></i>
+                            <span dir="ltr">+20 100 000 0000</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-regular fa-envelope text-emerald-500"></i>
+                            <span>booking@homersacademy.com</span>
+                        </li>
+                        <li>
+                            <button class="w-full mt-4 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition font-semibold">
+                                حجز استشارة أونلاين
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center text-gray-500 text-sm border-t border-white/5 pt-8">
+                &copy; 2024 جميع الحقوق محفوظة لعيادة التغذية المتقدمة وأكاديمية هومرز.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
